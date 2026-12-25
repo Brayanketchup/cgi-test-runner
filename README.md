@@ -152,7 +152,7 @@ To match your server, add its modules to the Dockerfile at the server's versions
 - **Perl** runs in one container per run, with `--network none`. The sites are mounted read-only at `serverRoot`, the tests at `/tests`, and the tool's `perl/` folder at `/cgitest`.
 - `perl/driver.pl` runs each `.t` in its own Perl process with a timeout. `cgitest` reads the TAP output itself, including nested subtests, TODO, SKIP and the "got / expected" lines.
 - `perl/check.pl` runs `perl -c` on each file from the file's own folder, six at a time. When a module turns out to be one of the site's own `.pm` files, it compiles the file again with that folder on the path. When `try { } catch { }` only parses with Try::Tiny loaded, it tries once more with the module.
-- `perl/Devel/CgitestSubs.pm` is the recorder for `cover`. It uses Perl's debugger hook (`-d`) with only "call DB::sub" turned on, so it notes each site sub called and passes the call on unchanged.
+- `perl/Devel/CgitestSubs.pm` is the recorder for `cover`. It uses Perl's debugger hook (`-d`) with only "call DB::sub" turned on, so it notes each site sub called and passes the call on unchanged. A page with `-T` on its first line is not recorded: Perl ignores `PERL5OPT` in taint mode.
 - **Scripts** run on this machine with Node's test runner, one process per test file.
 
 ## Limits

@@ -56,7 +56,7 @@ sub own_lib {
 	if (!$listed) {
 		require File::Find;
 		File::Find::find({ no_chdir => 1, wanted => sub {
-			if (-d $_ && m{/(?:\.git|node_modules|plugins|jqwidgets)\z}) { $File::Find::prune = 1; return; }
+			if (-d $_ && m{/(?:\.git|node_modules|plugins|jqwidgets)\z}) { no warnings 'once'; $File::Find::prune = 1; return; }
 			push @site_pm, $_ if /\.pm\z/;
 		} }, $root);
 		$listed = 1;
