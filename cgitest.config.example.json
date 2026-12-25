@@ -1,0 +1,9 @@
+{
+  "sitesRoot": "C:\\code\\sites",
+  "testsRoot": "C:\\code\\site-tests",
+  "imageBuild": "modern",
+  "serverRoot": "/var/www/sites",
+  "baseBranch": "main",
+  "knownAbsentModules": [],
+  "testTimeoutSec": 120
+}

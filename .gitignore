@@ -1,0 +1,5 @@
+node_modules/
+# your own paths and settings
+cgitest.config.json
+# reports of each run
+example/tests/_runs/

@@ -1,0 +1,28 @@
+name: test
+on: [push, pull_request]
+jobs:
+  tool:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: docker build -t cgitest-perl docker/modern
+      - run: node cgitest.js doctor
+      - run: node cgitest.js check demo-shop
+      - run: node cgitest.js run demo-shop --db
+      - run: node cgitest.js cover demo-shop
+      - name: legacy-portal has broken files on purpose
+        run: |
+          set +e
+          node cgitest.js check legacy-portal
+          test $? -eq 1

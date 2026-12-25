@@ -1,0 +1,9 @@
+{
+  "name": "cgi-test-runner",
+  "version": "0.1.0",
+  "description": "Syntax-check and unit-test legacy Perl CGI sites (and their browser scripts) in a Docker container, per site, folder or file",
+  "license": "MIT",
+  "bin": { "cgitest": "cgitest.js" },
+  "scripts": { "test": "node --test \"tests/*.test.js\"" },
+  "engines": { "node": ">=22" }
+}
