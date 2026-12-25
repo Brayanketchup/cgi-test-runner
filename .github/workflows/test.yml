@@ -16,12 +16,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: docker build -t cgitest-perl docker/modern
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: docker/modern
+          tags: cgitest-perl
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
       - run: node cgitest.js doctor
-      - run: node cgitest.js check demo-shop
-      - run: node cgitest.js run demo-shop --db
-      - run: node cgitest.js cover demo-shop
+      # Each command is checked even when an earlier one failed.
+      - if: ${{ !cancelled() }}
+        run: node cgitest.js check demo-shop
+      - if: ${{ !cancelled() }}
+        run: node cgitest.js run demo-shop --db
+      - if: ${{ !cancelled() }}
+        run: node cgitest.js cover demo-shop
       - name: legacy-portal has broken files on purpose
+        if: ${{ !cancelled() }}
         run: |
           set +e
           node cgitest.js check legacy-portal
